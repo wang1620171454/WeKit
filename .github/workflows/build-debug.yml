@@ -1,4 +1,4 @@
-name: Build Debug APK
+name: Build Release APK
 
 on:
   push:
@@ -24,11 +24,11 @@ jobs:
       - name: Grant gradlew
         run: chmod +x gradlew
 
-      - name: Build debug
-        run: ./gradlew :app:assembleDebug --stacktrace --warning-mode all
+      - name: Build release
+        run: ./gradlew :app:assembleRelease --stacktrace --warning-mode all
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: wekit-debug-apk
-          path: app/build/outputs/apk/debug/**/*.apk
+          name: wekit-release-apk
+          path: app/build/outputs/apk/release/**/*.apk
